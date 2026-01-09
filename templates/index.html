@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Growth Tracker: Meenatchi & Sivabharathi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌟 Growth Tracker</h1>
+            <p>Meenatchi & Sivabharathi's Learning Journey</p>
+        </header>
+
+        <section class="form-card">
+            <h3>Log Daily Progress</h3>
+            <form action="/add_work" method="POST" enctype="multipart/form-data">
+                <select name="user_name" required>
+                    <option value="">Who are you?</option>
+                    <option value="Meenatchi">Meenatchi</option>
+                    <option value="Sivabharathi">Sivabharathi</option>
+                </select>
+                <input type="text" name="topic" placeholder="Study Topic (e.g. Python Decorators)" required>
+                <textarea name="coding" placeholder="Coding Practice (e.g. Solved 3 LeetCode problems)"></textarea>
+                <input type="file" name="file">
+                <button type="submit">Update Progress</button>
+            </form>
+        </section>
+
+        <div class="dashboard-grid">
+            <div class="column">
+                <h2 class="name-header">Meenatchi</h2>
+                {% for item in m_work %}
+                <div class="update-card">
+                    <small>{{ item['date'] }}</small>
+                    <h4>📚 {{ item['topic'] }}</h4>
+                    <p>💻 {{ item['coding_practice'] }}</p>
+                    {% if item['file_path'] %}
+                    <a href="{{ url_for('static', filename='uploads/' + item['file_path']) }}" target="_blank">View Uploaded Work</a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="column">
+                <h2 class="name-header">Sivabharathi</h2>
+                {% for item in s_work %}
+                <div class="update-card">
+                    <small>{{ item['date'] }}</small>
+                    <h4>📚 {{ item['topic'] }}</h4>
+                    <p>💻 {{ item['coding_practice'] }}</p>
+                    {% if item['file_path'] %}
+                    <a href="{{ url_for('static', filename='uploads/' + item['file_path']) }}" target="_blank">View Uploaded Work</a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

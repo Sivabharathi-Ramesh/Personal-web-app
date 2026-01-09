@@ -1,0 +1,13 @@
+<div class="update-card">
+    <small>{{ item['date'] }}</small>
+    <h4>📚 {{ item['topic'] }}</h4>
+    <p>💻 {{ item['coding_practice'] }}</p>
+
+    {% if item['file_path'] %}
+        <div class="file-link">
+            <a href="{{ url_for('uploaded_file', filename=item['file_path']) }}" target="_blank" class="btn-view">
+                📂 View Attached Work
+            </a>
+        </div>
+    {% endif %}
+</div>
